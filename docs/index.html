@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MBusino Firmware Flasher</title>
+  <meta name="description" content="Flash MBusino firmware directly from your browser via USB. No Arduino IDE required.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="assets/esp-web-tools/install-button.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body data-loading="true">
+  <header class="hero">
+    <div class="wrap">
+      <div class="brand">
+        <span class="logo">⚡</span>
+        <div>
+          <h1>MBusino Firmware Flasher</h1>
+          <p class="sub">M-Bus → MQTT gateway · flash directly from your browser over USB</p>
+        </div>
+      </div>
+      <p class="version">
+        Firmware
+        <select id="versionSelect" aria-label="Firmware version" disabled>
+          <option>loading…</option>
+        </select>
+        <span id="versionStatus" class="version-status"></span>
+      </p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="notice" id="loadError" hidden>
+      <strong>Could not load the firmware versions.</strong> Please reload the page.
+      If it keeps failing, flash via the Arduino IDE using the files from the
+      <a href="https://github.com/Zeppelin500/MBusino">MBusino repository</a>.
+    </section>
+
+    <section class="notice">
+      <strong>No Arduino IDE needed.</strong> Connect the board with a USB data cable, pick your variant below,
+      press <em>Install</em> and choose the serial port. Works in <strong>Chrome</strong> and <strong>Edge</strong>
+      (desktop or Android).
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>MBusino Nano</h2>
+        <p class="chip">ESP32-C3 SuperMini</p>
+        <ul>
+          <li>Single M-Bus slave</li>
+          <li>Wi-Fi + Ethernet (W5500)</li>
+          <li>No extra sensors</li>
+        </ul>
+        <esp-web-install-button data-variant="nano">
+          <button slot="activate" class="install">Install MBusino Nano</button>
+          <span slot="unsupported" class="unsupported">This browser has no Web Serial support. Use Chrome or Edge.</span>
+          <span slot="not-allowed" class="unsupported">Web Serial needs a secure page. Open this page via https://.</span>
+        </esp-web-install-button>
+      </article>
+
+      <article class="card">
+        <h2>MBusino Nano 5S</h2>
+        <p class="chip">ESP32-C3 SuperMini</p>
+        <ul>
+          <li>Up to 5 M-Bus slaves</li>
+          <li>Wi-Fi + Ethernet (W5500)</li>
+          <li>No extra sensors</li>
+        </ul>
+        <esp-web-install-button data-variant="nano5s">
+          <button slot="activate" class="install">Install MBusino Nano 5S</button>
+          <span slot="unsupported" class="unsupported">This browser has no Web Serial support. Use Chrome or Edge.</span>
+          <span slot="not-allowed" class="unsupported">Web Serial needs a secure page. Open this page via https://.</span>
+        </esp-web-install-button>
+      </article>
+
+      <article class="card">
+        <h2>MBusino</h2>
+        <p class="chip">ESP32-S2 mini (lolin S2 mini)</p>
+        <ul>
+          <li>Single M-Bus slave</li>
+          <li>Wi-Fi</li>
+          <li>OneWire DS18B20 + BME280 sensors</li>
+        </ul>
+        <esp-web-install-button data-variant="mbusino">
+          <button slot="activate" class="install">Install MBusino</button>
+          <span slot="unsupported" class="unsupported">This browser has no Web Serial support. Use Chrome or Edge.</span>
+          <span slot="not-allowed" class="unsupported">Web Serial needs a secure page. Open this page via https://.</span>
+        </esp-web-install-button>
+      </article>
+
+      <article class="card">
+        <h2>MBusino 5S</h2>
+        <p class="chip">ESP32-S2 mini (lolin S2 mini)</p>
+        <ul>
+          <li>Up to 5 M-Bus slaves</li>
+          <li>Wi-Fi</li>
+          <li>OneWire DS18B20 + BME280 sensors</li>
+        </ul>
+        <esp-web-install-button data-variant="mbusino5s">
+          <button slot="activate" class="install">Install MBusino 5S</button>
+          <span slot="unsupported" class="unsupported">This browser has no Web Serial support. Use Chrome or Edge.</span>
+          <span slot="not-allowed" class="unsupported">Web Serial needs a secure page. Open this page via https://.</span>
+        </esp-web-install-button>
+      </article>
+    </section>
+
+    <section class="steps">
+      <h2>How it works</h2>
+      <ol>
+        <li><strong>Connect</strong> the board to your computer with a USB <em>data</em> cable (some cables only charge).</li>
+        <li><strong>Put the board in boot mode:</strong> press and hold <strong>BOOT</strong>, press <strong>RESET</strong> once, then release <strong>BOOT</strong>.</li>
+        <li><strong>Pick your variant.</strong> Not sure? The Nano has the ESP32-C3 SuperMini, the MBusino the ESP32-S2 mini.</li>
+        <li><strong>Install</strong> → select the serial port → wait for the progress dialog to finish.</li>
+        <li>After flashing, the board reboots and opens the <strong>MBusino Setup Portal</strong> (Wi-Fi <code>MBusino Setup Portal</code>, <code>192.168.4.1</code>).</li>
+      </ol>
+    </section>
+
+    <section class="notes">
+      <h2>Good to know</h2>
+      <ul>
+        <li><strong>Flashing erases the stored settings</strong> (Wi-Fi, MQTT, M-Bus). Re-enter them in the setup portal afterwards.</li>
+        <li><strong>No port in the list?</strong> Install the USB-serial driver for your board (CH340 or CP210x) and try the boot-mode step again.</li>
+        <li><strong>Which board do I have?</strong> The Nano variants use the ESP32-C3 SuperMini, the MBusino variants the ESP32-S2 mini board.</li>
+        <li>ESP8266 (D1 mini) boards are not supported by this page — use the Arduino IDE for those.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>
+        <a href="https://github.com/Zeppelin500/MBusino">MBusino</a> ·
+        <a href="https://github.com/Zeppelin500/MBusinoLib">MBusinoLib</a> ·
+        <a href="https://github.com/Zeppelin500/MBusCom">MBusCom</a>
+      </p>
+      <p class="small">Flashing powered by <a href="https://esphome.github.io/esp-web-tools/">ESP Web Tools</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
