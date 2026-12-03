@@ -6,6 +6,8 @@ https://github.com/Zeppelin500/MBusino/tree/main/src/MBusino5S/build
 
 The Pinout configuration of the ESP32 S2 mini is exactly the same like D1 mini. Equip only the two outside pin headers. 
 
+**Easiest: use the [MBusino Web Flasher](https://zeppelin500.github.io/MBusino/) and pick MBusino 5S — no downloads needed.**
+
 **Do all steps of the MBusino tutorial (with the MBusino 5S files) and additional the following steps.**
 **!Flashing of ESP32 S2 mini is different to the ESP8266 D1 mini, use this [tutorial](https://github.com/Zeppelin500/MBusino/blob/main/tutorial/Flashing_ESP32S2_Mini/README.md)**
 
