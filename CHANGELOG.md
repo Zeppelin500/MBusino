@@ -5,6 +5,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+## [1.3.5] - 2026-12-05
+
+### Fixed
+
+- **HA autodiscovery: omit empty `state_class` and `unit_of_meas` (MBusino5S, MBusinoNano, MBusinoNano5S, fixes #82):** the M-Bus record discovery template always emitted both keys, so records without a state class (for example `fab_number`, `time_point`, `error_flags` and `model_version`) sent `"state_class":""`. Home Assistant rejects that payload with `expected SensorStateClass or one of ...` and never creates the sensor. The three variants now build the two JSON fragments only when the value is non-empty, matching the base MBusino variant, which has worked this way since 1.3.0.
+
 ## [1.3.4] - 2026-11-09
 
 ### Changed
