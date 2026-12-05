@@ -103,14 +103,44 @@
           <span slot="not-allowed" class="unsupported">Web Serial needs a secure page. Open this page via https://.</span>
         </esp-web-install-button>
       </article>
+
+      <article class="card">
+        <h2>MBusino D1 mini</h2>
+        <p class="chip">ESP8266 D1 mini</p>
+        <ul>
+          <li>Single M-Bus slave</li>
+          <li>Wi-Fi</li>
+          <li>OneWire DS18B20 + BME280 sensors</li>
+        </ul>
+        <esp-web-install-button data-variant="mbusino_d1">
+          <button slot="activate" class="install">Install MBusino D1 mini</button>
+          <span slot="unsupported" class="unsupported">This browser has no Web Serial support. Use Chrome or Edge.</span>
+          <span slot="not-allowed" class="unsupported">Web Serial needs a secure page. Open this page via https://.</span>
+        </esp-web-install-button>
+      </article>
+
+      <article class="card">
+        <h2>MBusino 5S D1 mini</h2>
+        <p class="chip">ESP8266 D1 mini</p>
+        <ul>
+          <li>Up to 5 M-Bus slaves</li>
+          <li>Wi-Fi</li>
+          <li>OneWire DS18B20 + BME280 sensors</li>
+        </ul>
+        <esp-web-install-button data-variant="mbusino5s_d1">
+          <button slot="activate" class="install">Install MBusino 5S D1 mini</button>
+          <span slot="unsupported" class="unsupported">This browser has no Web Serial support. Use Chrome or Edge.</span>
+          <span slot="not-allowed" class="unsupported">Web Serial needs a secure page. Open this page via https://.</span>
+        </esp-web-install-button>
+      </article>
     </section>
 
     <section class="steps">
       <h2>How it works</h2>
       <ol>
         <li><strong>Connect</strong> the board to your computer with a USB <em>data</em> cable (some cables only charge).</li>
-        <li><strong>Put the board in boot mode:</strong> press and hold <strong>BOOT</strong>, press <strong>RESET</strong> once, then release <strong>BOOT</strong>.</li>
-        <li><strong>Pick your variant.</strong> Not sure? The Nano has the ESP32-C3 SuperMini, the MBusino the ESP32-S2 mini.</li>
+        <li><strong>Put the board in boot mode:</strong> on ESP32 boards press and hold <strong>BOOT</strong>, press <strong>RESET</strong> once, then release <strong>BOOT</strong>. The D1 mini (ESP8266) usually enters boot mode automatically; if the port does not appear, hold <strong>FLASH</strong> while pressing <strong>RST</strong>.</li>
+        <li><strong>Pick your variant.</strong> Not sure? The Nano has the ESP32-C3 SuperMini, the MBusino the ESP32-S2 mini, and the D1 mini cards are for the ESP8266 board.</li>
         <li><strong>Install</strong> → select the serial port → wait for the progress dialog to finish.</li>
         <li>After flashing, the board reboots and opens the <strong>MBusino Setup Portal</strong> (Wi-Fi <code>MBusino Setup Portal</code>, <code>192.168.4.1</code>).</li>
       </ol>
@@ -121,8 +151,7 @@
       <ul>
         <li><strong>Flashing erases the stored settings</strong> (Wi-Fi, MQTT, M-Bus). Re-enter them in the setup portal afterwards.</li>
         <li><strong>No port in the list?</strong> Install the USB-serial driver for your board (CH340 or CP210x) and try the boot-mode step again.</li>
-        <li><strong>Which board do I have?</strong> The Nano variants use the ESP32-C3 SuperMini, the MBusino variants the ESP32-S2 mini board.</li>
-        <li>ESP8266 (D1 mini) boards are not supported by this page — use the Arduino IDE for those.</li>
+        <li><strong>Which board do I have?</strong> The Nano variants use the ESP32-C3 SuperMini, the MBusino variants the ESP32-S2 mini board, and the D1 mini variants the ESP8266 Wemos D1 mini.</li>
       </ul>
     </section>
   </main>

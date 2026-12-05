@@ -5,7 +5,7 @@
 **Dann bei Punkt 9 weiter machen.**
 
 
-**Alle ESP32-Boards (Edition Z / MBusino Nano): nutze den [MBusino Web Flasher](https://zeppelin500.github.io/MBusino/) — keine Downloads, keine Offsets. Die Schritte unten gelten nur für den ESP8266 D1 mini.**
+**Alle Boards, auch der ESP8266 D1 mini, können den [MBusino Web Flasher](https://zeppelin500.github.io/MBusino/) nutzen — keine Downloads, keine Offsets. Die Schritte unten bleiben als Fallback für den ESP8266 D1 mini über web.esphome.io.**
 
 ## für das flashen des MBusino ist keine Software nötig. Wir nutzen https://web.esphome.io
 

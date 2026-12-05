@@ -2,7 +2,7 @@
 
 **Edition Z for the Zihatec M-Bus Master is using a ESP32 S2 mini! Skip flashing of ESP 8266 D1 mini and use this [tutorial](https://github.com/Zeppelin500/MBusino/blob/main/tutorial/Flashing_ESP32S2_Mini/README.md) for flashing. **For MBusino Nano use this [flash tutorial](https://github.com/Zeppelin500/MBusino/blob/main/tutorial/Flashing_ESP3_C3_Supermini/README.md).** Start then with Point 9**
 
-**All ESP32 boards (Edition Z / MBusino Nano): use the [MBusino Web Flasher](https://zeppelin500.github.io/MBusino/) — no downloads, no offsets. The steps below are only for the ESP8266 D1 mini.**
+**All boards, including the ESP8266 D1 mini, can use the [MBusino Web Flasher](https://zeppelin500.github.io/MBusino/) — no downloads, no offsets. The steps below remain as a fallback for the ESP8266 D1 mini via web.esphome.io.**
 
 ## You can flash the MBusino with https://web.esphome.io
 
