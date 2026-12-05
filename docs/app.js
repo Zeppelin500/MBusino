@@ -9,10 +9,12 @@ const MIN_VERSION = [1, 3, 1]; // first tag with boot_app0.bin in every build fo
 const MAX_VERSIONS = 6;
 
 const VARIANTS = {
-  nano: { sketch: 'MBusinoNano', board: 'esp32.esp32.makergo_c3_supermini', chip: 'ESP32-C3', bootOffset: 0 },
-  nano5s: { sketch: 'MBusinoNano5S', board: 'esp32.esp32.makergo_c3_supermini', chip: 'ESP32-C3', bootOffset: 0 },
-  mbusino: { sketch: 'MBusino', board: 'esp32.esp32.lolin_s2_mini', chip: 'ESP32-S2', bootOffset: 0x1000 },
-  mbusino5s: { sketch: 'MBusino5S', board: 'esp32.esp32.lolin_s2_mini', chip: 'ESP32-S2', bootOffset: 0x1000 },
+  nano: { label: 'Nano', sketch: 'MBusinoNano', board: 'esp32.esp32.makergo_c3_supermini', chip: 'ESP32-C3', bootOffset: 0 },
+  nano5s: { label: 'Nano 5S', sketch: 'MBusinoNano5S', board: 'esp32.esp32.makergo_c3_supermini', chip: 'ESP32-C3', bootOffset: 0 },
+  mbusino: { label: 'MBusino', sketch: 'MBusino', board: 'esp32.esp32.lolin_s2_mini', chip: 'ESP32-S2', bootOffset: 0x1000 },
+  mbusino5s: { label: 'MBusino 5S', sketch: 'MBusino5S', board: 'esp32.esp32.lolin_s2_mini', chip: 'ESP32-S2', bootOffset: 0x1000 },
+  mbusino_d1: { label: 'MBusino D1 mini', sketch: 'MBusino', board: 'esp8266.esp8266.d1_mini', chip: 'ESP8266', singleImage: true },
+  mbusino5s_d1: { label: 'MBusino 5S D1 mini', sketch: 'MBusino5S', board: 'esp8266.esp8266.d1_mini', chip: 'ESP8266', singleImage: true },
 };
 
 const select = document.getElementById('versionSelect');
@@ -50,8 +52,10 @@ function buildPath(variant, file, tag) {
 }
 
 function partPaths(variant, tag) {
+  const app = buildPath(variant, `${variant.sketch}.ino.bin`, tag);
+  if (variant.singleImage) return { app };
   return {
-    app: buildPath(variant, `${variant.sketch}.ino.bin`, tag),
+    app,
     bootloader: buildPath(variant, `${variant.sketch}.ino.bootloader.bin`, tag),
     partitions: buildPath(variant, `${variant.sketch}.ino.partitions.bin`, tag),
     bootApp0: buildPath(variant, 'boot_app0.bin', tag),
@@ -75,17 +79,20 @@ async function versionWorks(tag) {
 function manifestFor(button, tag, version) {
   const variant = VARIANTS[button.dataset.variant];
   const paths = partPaths(variant, tag);
+  const parts = variant.singleImage
+    ? [{ path: paths.app, offset: 0 }]
+    : [
+      { path: paths.bootloader, offset: variant.bootOffset },
+      { path: paths.partitions, offset: 0x8000 },
+      { path: paths.bootApp0, offset: 0xe000 },
+      { path: paths.app, offset: 0x10000 },
+    ];
   return {
-    name: `MBusino ${button.dataset.variant}`,
+    name: variant.label,
     version,
     builds: [{
       chipFamily: variant.chip,
-      parts: [
-        { path: paths.bootloader, offset: variant.bootOffset },
-        { path: paths.partitions, offset: 0x8000 },
-        { path: paths.bootApp0, offset: 0xe000 },
-        { path: paths.app, offset: 0x10000 },
-      ],
+      parts,
     }],
   };
 }

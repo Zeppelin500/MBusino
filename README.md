@@ -9,7 +9,7 @@ The serial data link layer communication is handled by [**MBusCom**](https://git
 
 Mbusino has a captive and setup portal to configure WiFi, MQTT, M-Bus, and Sensors.
 
-**Flash in the browser (no Arduino IDE):** [MBusino Web Flasher](https://zeppelin500.github.io/MBusino/) — USB, Chrome/Edge, pick variant and version. For ESP8266 D1 mini use the Arduino IDE.
+**Flash in the browser (no Arduino IDE):** [MBusino Web Flasher](https://zeppelin500.github.io/MBusino/) — USB, Chrome/Edge, pick variant and version. ESP8266 D1 mini boards are included too; if Web Serial cannot flash your board, use the Arduino IDE as fallback.
 
 ## Code
 
