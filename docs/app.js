@@ -90,6 +90,10 @@ function manifestFor(button, tag, version) {
   return {
     name: variant.label,
     version,
+    // Ohne dieses Flag macht ESP Web Tools bei einer "neuen" Firmware automatisch
+    // ein Chip-Erase (eraseAll), und damit sind WLAN/MQTT/M-Bus-Einstellungen weg.
+    // Mit dem Flag fragt der Dialog nach ("Erase device"), Haekchen ist standardmaessig aus.
+    new_install_prompt_erase: true,
     builds: [{
       chipFamily: variant.chip,
       parts,
